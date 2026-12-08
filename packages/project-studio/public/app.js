@@ -1,15 +1,15 @@
 // html-video studio v0.4 — chat-driven HTML + template gallery + text-node editor
 
-import { t, getLocale, setLocale, AVAILABLE_LOCALES } from './i18n.js';
+import { t, getLocale, setLocale, AVAILABLE_LOCALES, applyDocumentLocale } from './i18n.js';
 
 // Re-render whole UI on language change.
 document.addEventListener('hv-locale-change', () => {
-  document.documentElement.lang = getLocale();
+  applyDocumentLocale();
   if (typeof renderToolbar === 'function') renderToolbar();
   if (typeof renderMain === 'function') renderMain();
   if (typeof renderSidebar === 'function') renderSidebar();
 });
-document.documentElement.lang = getLocale();
+applyDocumentLocale();
 
 // Background-music style presets. Clicking a chip fills the prompt textarea
 // with a tuned English MiniMax prompt (the model follows English best); the
@@ -761,7 +761,7 @@ function renderMain() {
           <div class="composer">
             <div class="composer-shell" id="composer-shell">
               <div class="attachments" id="attachments"></div>
-              <textarea id="composer-input" placeholder="..." rows="2"></textarea>
+              <textarea id="composer-input" dir="auto" placeholder="..." rows="2"></textarea>
               <div class="actions">
                 <button class="icon-btn" id="btn-attach" title="${t('composer.attach')}">📎</button>
                 <input type="file" id="file-input" multiple style="display:none" />
@@ -776,7 +776,7 @@ function renderMain() {
           <div class="preview-stage" id="preview-stage">
             <div class="preview-placeholder"><div><div class="ico">🎞️</div>${t('preview.placeholder.pick_template')}</div></div>
           </div>
-          <div class="frames-strip" id="frames-strip"></div>
+          <div class="frames-strip" id="frames-strip" dir="ltr"></div>
           <div class="right-footer">
             <span class="status" id="footer-status">${t('app.no_project')}</span>
             <span class="grow"></span>
@@ -795,7 +795,7 @@ function renderMain() {
                 <div class="st-presets" id="st-music-presets">
                   ${MUSIC_PRESETS.map((p) => `<button type="button" class="st-preset" data-prompt="${p.prompt}">${t('soundtrack.preset_' + p.key)}</button>`).join('')}
                 </div>
-                <textarea id="st-music-prompt" rows="2" placeholder="${t('soundtrack.music_placeholder')}"></textarea>
+                <textarea id="st-music-prompt" dir="auto" rows="2" placeholder="${t('soundtrack.music_placeholder')}"></textarea>
                 <div class="st-vol-row"><label>${t('soundtrack.music_volume')} <input type="range" id="st-music-vol" min="-40" max="0" value="-18" /><b id="st-music-vol-val">-18 dB</b></label></div>
                 <div class="st-section-actions">
                   <button class="st-generate" id="btn-st-gen-music">${t('soundtrack.gen_music')}</button>
@@ -817,7 +817,7 @@ function renderMain() {
                     <span class="st-step-label">${t('soundtrack.step_write')}</span>
                     <span class="st-narration-which" id="st-narration-which"></span>
                   </div>
-                  <textarea id="st-narration-text" rows="2" placeholder="${t('soundtrack.narration_placeholder')}"></textarea>
+                  <textarea id="st-narration-text" dir="auto" rows="2" placeholder="${t('soundtrack.narration_placeholder')}"></textarea>
                   <div class="st-draft-group">
                     <button type="button" class="st-draft" id="btn-st-draft-frame">${t('soundtrack.draft_frame')}</button>
                     <button type="button" class="st-draft" id="btn-st-draft-all">${t('soundtrack.draft_all')}</button>
@@ -866,12 +866,12 @@ function renderMain() {
         <div class="graph-modal" id="graph-modal">
           <div class="panel">
             <header>
-              <h3>Content graph</h3>
+              <h3>${t('graph.title')}</h3>
               <span class="grow"></span>
-              <button class="download-btn" id="graph-download">⬇ Download JSON</button>
+              <button class="download-btn" id="graph-download">${t('graph.download')}</button>
               <button class="close-btn" id="graph-close">✕</button>
             </header>
-            <pre id="graph-json"></pre>
+            <pre id="graph-json" dir="ltr"></pre>
           </div>
         </div>
       `
@@ -1857,7 +1857,7 @@ function renderOptionCard(opts, picked, msgIdx) {
     <div class="freeform-input">
       <textarea data-freeform-msg="${msgIdx}" rows="1"
         placeholder="…or type your own answer"></textarea>
-      <button class="freeform-send" data-freeform-msg="${msgIdx}" disabled>↵ Send</button>
+      <button class="freeform-send" data-freeform-msg="${msgIdx}" disabled>↵ ${t('composer.send')}</button>
     </div>` : '';
   return `<div class="opt-card">
     <div class="question">${esc(opts.question)}</div>
@@ -1918,7 +1918,7 @@ function renderPreview() {
   const activeEnhanced = activeFrame?.engine === 'remotion';
   if (activeEnhanced) {
     const videoSrc = `/preview/${p.id}/frame/${encodeURIComponent(state.activeFrameId)}.mp4?t=${Date.now()}`;
-    stage.innerHTML = `<div class="preview-frame" style="aspect-ratio:${vw}/${vh};${sizeStyle}">
+    stage.innerHTML = `<div class="preview-frame" dir="ltr" style="aspect-ratio:${vw}/${vh};${sizeStyle}">
       <video id="preview-iframe" src="${videoSrc}" autoplay muted loop controls playsinline style="width:${vw}px;height:${vh}px"></video>
       ${stamp ? `<div class="stamp">${esc(stamp)} · ⚡</div>` : ''}
     </div>`;
@@ -1929,7 +1929,7 @@ function renderPreview() {
   // sandbox now grants same-origin so we can attach a text-edit overlay
   // from the parent window. allow-scripts keeps the page's own animations
   // running. forms / popups / top-navigation stay blocked.
-  stage.innerHTML = `<div class="preview-frame ${state.editTextMode ? 'editing' : ''}" style="aspect-ratio:${vw}/${vh};${sizeStyle}">
+  stage.innerHTML = `<div class="preview-frame ${state.editTextMode ? 'editing' : ''}" dir="ltr" style="aspect-ratio:${vw}/${vh};${sizeStyle}">
     <iframe id="preview-iframe" sandbox="allow-scripts allow-same-origin" src="${iframeSrc}" style="width:${vw}px;height:${vh}px"></iframe>
     ${stamp ? `<div class="stamp">${esc(stamp)}</div>` : ''}
     <button class="edit-toggle" id="btn-edit-text"
@@ -2348,7 +2348,7 @@ function renderTextFields() {
     const labelKey = humanizeKey(f.key);
     return `<div class="text-field">
       <div class="key">${esc(labelKey)}<span class="badge">${esc(f.key)}</span></div>
-      <textarea data-i="${i}" rows="1" placeholder="(empty)">${esc(f.current)}</textarea>
+      <textarea data-i="${i}" dir="auto" rows="1" placeholder="(empty)">${esc(f.current)}</textarea>
     </div>`;
   }).join('');
   wrap.querySelectorAll('textarea[data-i]').forEach((el) => {
@@ -3204,6 +3204,10 @@ function renderSettingsLanguage(panel) {
       <button data-lang="zh" class="${cur === 'zh' ? 'active' : ''}">
         <div class="lang-name">${esc(t('settings.language.zh'))}</div>
         <div class="lang-sub">${esc(t('settings.language.zh_sub'))}</div>
+      </button>
+      <button data-lang="ar" class="${cur === 'ar' ? 'active' : ''}">
+        <div class="lang-name">${esc(t('settings.language.ar'))}</div>
+        <div class="lang-sub">${esc(t('settings.language.ar_sub'))}</div>
       </button>
     </div>
   `;
