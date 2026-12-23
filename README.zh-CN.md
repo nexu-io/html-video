@@ -1,5 +1,8 @@
 # html-video
 
+> [!TIP]
+> **☁️ 想免配置在线把 HTML 渲染成 MP4 动效视频？** 直接体验同团队打造的 **[OpenDesign 云端动效工作台](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=html_video_top_zh)** — 打开浏览器即可直接生成。
+
 <p align="center">
   <img src="docs/assets/hero.png" alt="html-video — 在你的电脑上，把 HTML 变成视频" width="100%" />
 </p>

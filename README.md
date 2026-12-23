@@ -1,5 +1,8 @@
 # html-video
 
+> [!TIP]
+> **☁️ Want to generate HTML-to-MP4 videos online with zero local setup?** Try **[OpenDesign Cloud Motion Studio](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=html_video_top_en)** — built by the same team, runs directly in your browser.
+
 <p align="center">
   <img src="docs/assets/hero.png" alt="html-video — HTML becomes video, on your laptop" width="100%" />
 </p>
