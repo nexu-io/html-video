@@ -332,7 +332,7 @@
     flex-direction: column; gap: 14px; }
   .msg { max-width: 92%; }
   .msg.user { align-self: flex-end; background: var(--selected); color: var(--selected-fg);
-    padding: 9px 14px; border-radius: 14px 14px 4px 14px; font-size: 13.5px; line-height: 1.5; }
+    padding: 9px 14px; border-radius: 14px; border-end-end-radius: 4px; font-size: 13.5px; line-height: 1.5; }
   .msg.assistant { align-self: stretch; display: block;
     width: 100%; max-width: 100%; min-width: 0;
     font-size: 13.5px; line-height: 1.6; color: var(--text); }
@@ -1041,6 +1041,19 @@
   pre, code, kbd { direction: ltr; unicode-bidi: isolate; }
   pre { text-align: left; }
   html[dir="rtl"] .sidebar-toggle, html[dir="rtl"] .textfields-toggle { scale: -1 1; }
+  /* An empty dir="auto" field falls back to LTR, which scrambles the Arabic placeholder. */
+  html[dir="rtl"] textarea:placeholder-shown { direction: rtl; }
+  /* Text from the agent, the user or a template can be in any language: each block follows its own. */
+  html[dir="rtl"] :is(.msg.user, .msg.system, .opt-card .question, .agent-version, .desc),
+  html[dir="rtl"] .msg.assistant .body :is(p, li, h1, h2, h3, blockquote) { unicode-bidi: plaintext; }
+  html[dir="rtl"] :is(.agent-version, .desc), html[dir="rtl"] .msg.assistant .body :is(li, blockquote) { text-align: right; }
+  /* "-18 dB" stays in this order. */
+  html[dir="rtl"] :is(.st-vol-row, .soundtrack-vols) b { direction: ltr; text-align: left; }
+  /* Arabic letters join, so tracking breaks words. Monospaced Arabic is hard to read: labels
+     name system Arabic fonts, code keeps the full monospace stack. */
+  html[lang="ar"] { --font-mono: 'JetBrains Mono', 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', Tahoma, var(--font-sans); }
+  html[lang="ar"] :is(pre, code) { --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
+  html[lang="ar"] * { letter-spacing: 0 !important; }
 </style>
 </head>
 <body>

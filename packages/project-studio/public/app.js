@@ -440,7 +440,7 @@ function openProjectMenu(anchor) {
   // Position below the button.
   const r = anchor.getBoundingClientRect();
   menu.style.top = `${r.bottom + 4}px`;
-  menu.style.left = `${r.right - 140}px`;
+  menu.style.left = `${document.documentElement.dir === 'rtl' ? r.left : r.right - 140}px`;
   document.body.appendChild(menu);
   menu.querySelector('[data-act="rename"]').onclick = async () => {
     menu.remove();
@@ -1314,7 +1314,7 @@ function renderFooter() {
   const fs = document.getElementById('footer-status');
   if (!fs) return;
   if (p) {
-    fs.innerHTML = `<b>${esc(p.name)}</b> · ${p.templateId ? `template <b>${esc(p.templateId)}</b>` : '<i>no template</i>'} · ${p.status}`;
+    fs.innerHTML = `<b><bdi>${esc(p.name)}</bdi></b> · ${p.templateId ? `template <b>${esc(p.templateId)}</b>` : '<i>no template</i>'} · ${p.status}`;
   } else {
     fs.textContent = 'no project';
   }
@@ -1932,7 +1932,7 @@ function renderPreview() {
   stage.innerHTML = `<div class="preview-frame ${state.editTextMode ? 'editing' : ''}" dir="ltr" style="aspect-ratio:${vw}/${vh};${sizeStyle}">
     <iframe id="preview-iframe" sandbox="allow-scripts allow-same-origin" src="${iframeSrc}" style="width:${vw}px;height:${vh}px"></iframe>
     ${stamp ? `<div class="stamp">${esc(stamp)}</div>` : ''}
-    <button class="edit-toggle" id="btn-edit-text"
+    <button class="edit-toggle" id="btn-edit-text" dir="auto"
       title="${state.editTextMode ? t('preview.edit_text_done_title') : t('preview.edit_text_title')}">
       ${state.editTextMode ? t('preview.edit_text_on') : t('preview.edit_text_off')}
     </button>
@@ -2184,9 +2184,9 @@ function renderFramesStrip() {
       if (busy) {
         enhanceCtl = `<span class="frame-enhance busy" data-fid="${esc(f.graphNodeId)}">${t('frames.enhancing', { pct: state.enhancing.pct ?? 0 })}</span>`;
       } else if (enhanced) {
-        enhanceCtl = `<span class="frame-enhance on" data-fid="${esc(f.graphNodeId)}" data-act="unenhance" title="${esc(t('frames.enhanced_revert'))}">${t('frames.enhanced_revert')}</span>`;
+        enhanceCtl = `<span class="frame-enhance on" dir="${document.documentElement.dir}" data-fid="${esc(f.graphNodeId)}" data-act="unenhance" title="${esc(t('frames.enhanced_revert'))}">${t('frames.enhanced_revert')}</span>`;
       } else {
-        enhanceCtl = `<span class="frame-enhance" data-fid="${esc(f.graphNodeId)}" data-act="enhance" title="${esc(t('frames.enhance_hint'))}">${t('frames.enhance')}</span>`;
+        enhanceCtl = `<span class="frame-enhance" dir="${document.documentElement.dir}" data-fid="${esc(f.graphNodeId)}" data-act="enhance" title="${esc(t('frames.enhance_hint'))}">${t('frames.enhance')}</span>`;
       }
     }
     return `<button class="${cls}${isData ? ' is-data' : ''}" data-fid="${esc(f.graphNodeId)}">
